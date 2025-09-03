@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>С днём рождения, папа!</title>
+    <style>
+        :root {
+            --bg1: #fff7fb;
+            --accent: #d6336c;
+            --muted: #6b6b6b;
+            --card: #fff;
+            --shadow: 0 10px 30px rgba(13, 13, 13, 0.07);
+            --accent-soft: rgba(214, 51, 108, 0.06);
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg1) 0%, #ffffff 60%);
+            color: #222;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 22px;
+        }
+
+        header {
+            background: linear-gradient(90deg, rgba(214, 51, 108, 0.06), rgba(255, 190, 200, 0.03));
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffdce6, #ffd0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 6px 18px rgba(214, 51, 108, 0.12);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--accent);
+        }
+
+        header p {
+            margin: 6px 0 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Открытка с поздравлением */
+        .card {
+            margin-top: 16px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), #fff);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--accent-soft);
+            position: relative;
+            overflow: visible;
+        }
+
+        .message {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(90deg, rgba(255, 243, 247, 0.9), rgba(255, 250, 250, 0.9));
+            border-left: 4px solid rgba(214, 51, 108, 0.12);
+            padding: 18px 18px 14px 18px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(214, 51, 108, 0.03);
+            position: relative;
+        }
+
+        /* Декоративная первая буква (drop cap) */
+        .message::first-letter {
+            float: left;
+            font-size: 44px;
+            line-height: 1;
+            margin-right: 10px;
+            color: var(--accent);
+            font-weight: 700;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .message p {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 12px;
+            font-weight: 700;
+            color: #b32e5a;
+            font-family: "Georgia", serif;
+            letter-spacing: 0.3px;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #ffd0e0, #ffeef4);
+            color: #b32e5a;
+            padding: 8px 12px;
+            border-radius: 12px;
+            box-shadow: 0 8px 22px rgba(209, 60, 98, 0.08);
+            font-weight: 700;
+            font-size: 13px;
+            border: 1px solid rgba(214, 51, 108, 0.06);
+        }
+
+        /* Галерея — masonry */
+        .masonry {
+            margin-top: 18px;
+            column-width: 220px;
+            column-gap: 14px;
+        }
+
+        .polaroid {
+            display: inline-block;
+            width: 100%;
+            margin: 0 0 14px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 8px 8px 14px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            transform-origin: center;
+            transition: transform 250ms ease, box-shadow 200ms ease;
+            break-inside: avoid;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .masonry .polaroid:nth-child(6n+1) {
+            transform: rotate(-3deg);
+        }
+
+        .masonry .polaroid:nth-child(6n+2) {
+            transform: rotate(2.5deg);
+        }
+
+        .masonry .polaroid:nth-child(6n+3) {
+            transform: rotate(-1.5deg);
+        }
+
+        .masonry .polaroid:nth-child(6n+4) {
+            transform: rotate(3deg);
+        }
+
+        .masonry .polaroid:nth-child(6n+5) {
+            transform: rotate(-2deg);
+        }
+
+        .masonry .polaroid:nth-child(6n+6) {
+            transform: rotate(1.5deg);
+        }
+
+        .photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 300ms ease, filter 300ms ease;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+            filter: grayscale(25%) contrast(98%) saturate(92%);
+        }
+
+        .caption {
+            display: block;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 0 6px;
+            min-height: 38px;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.03);
+            z-index: 5;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+        }
+
+        .polaroid:hover .photo {
+            transform: scale(1.06);
+            filter: grayscale(0%) contrast(105%) saturate(110%);
+        }
+
+        @media (max-width: 700px) {
+            .masonry {
+                column-width: 160px;
+                column-gap: 10px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .masonry {
+                column-width: 120px;
+                column-gap: 8px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+        }
+
+        /* Лайтбокс */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 8, 8, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lb-content {
+            max-width: calc(100% - 80px);
+            max-height: calc(100% - 80px);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .lb-img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            background: #fff;
+        }
+
+        .lb-caption {
+            color: #fff;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .lb-close, .lb-prev, .lb-next {
+            position: absolute;
+            top: 10px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .lb-close {
+            right: 10px;
+        }
+
+        .lb-prev {
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lb-next {
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lb-close:hover, .lb-prev:hover, .lb-next:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        /* Плейсхолдер */
+        .placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 160px;
+            background: #fafafa;
+            color: #bbb;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="badge">🎈</div>
+        <div>
+            <h1>С днём рождения, любимый папа!</h1>
+            <p>Теплая страница с семейными фотографиями и пожеланиями.</p>
+        </div>
+    </header>
+
+    <div class="card">
+        <div class="ribbon">С любовью</div>
+        <div class="message">
+            <p>
+                Папа, я редко говорю тебе о том, как сильно люблю тебя.
+                Спасибо за всё, что ты делаешь для нашей семьи. Ты
+                вдохновляешь и поддерживаешь, учишь не сдаваться и идти
+                вперёд. В этот праздник желаю тебе здоровья, счастья и
+                множества светлых дней. Пусть рядом всегда будут радость,
+                тепло и любовь!
+            </p>
+        </div>
+        <div class="signature">Юля ❤️</div>
+    </div>
+
+    <!-- Галерея -->
+    <div class="masonry" id="gallery" aria-label="Галерея фотографий">
+        <figure class="polaroid"><img class="photo" src="photo1.jpg"
+                                      alt="Фото 1">
+            <figcaption class="caption">С днём рождения! Пусть каждый день
+                будет светлым.
+            </figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo2.jpg"
+                                      alt="Фото 2">
+            <figcaption class="caption">Крепкого здоровья и бодрости духа.
+            </figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo3.jpg"
+                                      alt="Фото 3">
+            <figcaption class="caption">Спасибо за твою поддержку и
+                мудрость.
+            </figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo4.jpg"
+                                      alt="Фото 4">
+            <figcaption class="caption">Пусть все мечты постепенно
+                сбываются.
+            </figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo5.jpg"
+                                      alt="Фото 5">
+            <figcaption class="caption">Ты — наша опора и вдохновение.
+            </figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo6.jpg"
+                                      alt="Фото 6">
+            <figcaption class="caption">Люблю тебя безмерно.</figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo7.jpg"
+                                      alt="Фото 7">
+            <figcaption class="caption">Пусть удача всегда сопутствует.
+            </figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo8.jpg"
+                                      alt="Фото 8">
+            <figcaption class="caption">Радости, смеха и тёплых моментов.
+            </figcaption>
+        </figure>
+        <figure class="polaroid"><img class="photo" src="photo9.jpg"
+                                      alt="Фото 9">
+            <figcaption class="caption">Семья всегда рядом и гордится тобой.
+            </figcaption>
+        </figure>
+    </div>
+
+</div>
+
+<!-- Лайтбокс -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+     aria-hidden="true">
+    <div class="lb-content">
+        <button class="lb-prev" id="lb-prev" title="Предыдущее (←)">&larr;
+        </button>
+        <img src="" alt="" class="lb-img" id="lb-img">
+        <button class="lb-next" id="lb-next" title="Следующее (→)">&rarr;
+        </button>
+        <button class="lb-close" id="lb-close" title="Закрыть (Esc)">✕
+        </button>
+    </div>
+    <div class="lb-caption" id="lb-caption"></div>
+</div>
+
+<script>
+    var placeholder = "data:image/svg+xml;utf8," +
+        encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='#f6f6f6'/><text x='50%' y='50%' fill='#ccc' font-size='22' text-anchor='middle' dominant-baseline='middle' font-family='Arial,Helvetica,sans-serif'>Фото не найдено</text></svg>");
+
+    var figures = Array.from(document.querySelectorAll('.polaroid'));
+    var photos = figures.map(function (fig) {
+        var img = fig.querySelector('img.photo');
+        var src = img.getAttribute('src') || '';
+        var alt = img.getAttribute('alt') || '';
+        var caption = fig.querySelector('.caption') ? fig.querySelector('.caption').innerText : '';
+        return {src: src, alt: alt, caption: caption, el: img};
+    });
+
+    photos.forEach(function (p, idx) {
+        p.el.onerror = function () {
+            this.onerror = null;
+            this.src = placeholder;
+        };
+        p.el.addEventListener('click', function () {
+            openLightbox(idx);
+        });
+        p.el.style.touchAction = "manipulation";
+    });
+
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lb-img');
+    var lbCaption = document.getElementById('lb-caption');
+    var idxCurrent = 0;
+
+    function openLightbox(index) {
+        idxCurrent = index;
+        showAt(idxCurrent);
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    function showAt(i) {
+        i = (i + photos.length) % photos.length;
+        idxCurrent = i;
+        lbImg.src = photos[i].src;
+        lbImg.alt = photos[i].alt || ('Фото ' + (i + 1));
+        lbCaption.textContent = photos[i].caption || photos[i].alt || '';
+        lbImg.onerror = function () {
+            this.onerror = null;
+            this.src = placeholder;
+        };
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', function () {
+        showAt(idxCurrent - 1);
+    });
+    document.getElementById('lb-next').addEventListener('click', function () {
+        showAt(idxCurrent + 1);
+    });
+
+    lb.addEventListener('click', function (e) {
+        if (e.target === lb || e.target === lbCaption) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showAt(idxCurrent - 1);
+        if (e.key === 'ArrowRight') showAt(idxCurrent + 1);
+    });
+
+    var obs = new MutationObserver(function () {
+        if (lb.classList.contains('open')) document.getElementById('lb-close').focus();
+    });
+    obs.observe(lb, {attributes: true, attributeFilter: ['class']});
+</script>
+</body>
+</html>
